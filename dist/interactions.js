@@ -41,9 +41,9 @@
   const reveal = (target, delay = 0) => {
     if (reduced.matches || !target.animate) return;
     const animation = target.animate([
-      { opacity: 0.2, transform: 'translateY(24px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 750, delay, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)' });
+      { opacity: 0, transform: 'translateY(30px) scale(.98)', filter: 'blur(4px)' },
+      { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' }
+    ], { duration: 800, delay, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)' });
     reveals.add(animation);
     animation.onfinish = () => { reveals.delete(animation); animation.cancel(); };
   };
@@ -56,10 +56,10 @@
       entries.forEach(({ target, isIntersecting }) => {
         if (!isIntersecting) return;
         observer.unobserve(target);
-        reveal(target, Math.min(index++ * 90, 180));
+        reveal(target, Math.min(index++ * 110, 220));
       });
-    }, { threshold: 0.06 });
-    document.querySelectorAll('.hero-copy, .portrait, .about, .section-heading, .experience-card, .education-card, .activity-card, .project, .certificate-card, .contact-section').forEach(el => observer.observe(el));
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.hero-copy, .portrait, .about, .section-heading, .portfolio-group-heading, .home-stats > div, .home-page-links > a, .work-preview, .experience-card, .education-card, .activity-card, .project, .certificate-card, .contact-section').forEach(el => observer.observe(el));
   }
   // Reintroduce the destination when revisiting it from a navigation shortcut.
   addEventListener('hashchange', () => {
@@ -91,7 +91,7 @@
       details.style.height = `${start}px`;
       details.style.overflow = 'hidden';
       animation = details.animate([{ height: `${start}px` }, { height: `${end}px` }], {
-        duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)'
+        duration: 280, easing: 'cubic-bezier(.22,1,.36,1)'
       });
       animation.onfinish = finish;
     });
