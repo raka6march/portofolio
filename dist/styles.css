@@ -306,3 +306,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:680px){.hero{padding-block:44px}.preview-intro,.preview-panel{padding:22px}.preview-tabs{padding:0 22px 18px}.preview-tabs button,.category-filter button{font-size:.8rem;padding:9px 12px}.work-preview{margin-bottom:44px}.home-page-links>a{padding:22px}.hero .portrait{max-width:270px}}
 @media(prefers-reduced-motion:reduce){.preview-panel,.portfolio-group{animation:none}.project:hover,.certificate-grid .certificate-card:hover,.education-card:hover,.activity-card:hover,.button:hover span,.home-page-links>a:hover>span{transform:none}}
 .about h2 br{display:block}
+
+/* Separate consecutive internship cards. */
+.experience-card + .experience-card{margin-top:28px}
