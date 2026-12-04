@@ -309,3 +309,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 /* Separate consecutive internship cards. */
 .experience-card + .experience-card{margin-top:28px}
+
+/* Vector arrows keep navigation icons consistent across platforms. */
+.arrow-icon{display:inline-block;width:1em;height:1em;flex-shrink:0;vertical-align:-.125em}
