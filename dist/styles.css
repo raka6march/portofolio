@@ -312,3 +312,20 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 /* Vector arrows keep navigation icons consistent across platforms. */
 .arrow-icon{display:inline-block;width:1em;height:1em;flex-shrink:0;vertical-align:-.125em}
+
+/* Side-by-side internships, with Telkomsel first in document order. */
+.experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.experience-grid .experience-card{display:flex;flex-direction:column;gap:20px;padding:26px;margin-top:0;min-width:0}
+.experience-grid .experience-logo{width:110px;height:82px;padding:10px}
+.experience-grid .experience-logo img{max-height:100%;width:100%;object-fit:contain}
+.experience-grid .experience-body{display:flex;flex-direction:column;flex:1}
+.experience-grid .experience-heading{flex-direction:column;gap:12px}
+.experience-grid .experience-heading h3{font-size:1.35rem}
+.experience-grid .experience-date{white-space:normal}
+.experience-grid .experience-intro{text-align:left;line-height:1.75}
+.experience-grid .experience-tasks{line-height:1.75}
+.experience-grid .experience-proof{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:auto;padding-top:24px}
+.experience-grid .focus{margin-bottom:28px}
+.experience-grid .experience-proof figure{width:100%;max-width:240px;justify-self:center;padding:12px}
+.experience-grid .certificate-meta>div{flex-wrap:wrap}
+@media(max-width:900px){.experience-grid{grid-template-columns:minmax(0,1fr)}.experience-grid .experience-card{padding:22px}}
