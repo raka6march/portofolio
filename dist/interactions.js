@@ -29,21 +29,21 @@
     if (navigating) return;
     navigating = true;
     document.body.classList.add('page-leaving');
-    setTimeout(() => location.assign(url.href), 160);
+    setTimeout(() => location.assign(url.href), 140);
   });
   addEventListener('pageshow', () => {
     navigating = false;
     document.body.classList.remove('page-leaving');
   });
 
-  // Reveal each group gradually; content remains available if scripting is unavailable.
+  // Subtle, crisp reveal on scroll without blurring or hiding visible content.
   const reveals = new Set();
   const reveal = (target, delay = 0) => {
     if (reduced.matches || !target.animate) return;
     const animation = target.animate([
-      { opacity: 0, transform: 'translateY(30px) scale(.98)', filter: 'blur(4px)' },
-      { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' }
-    ], { duration: 800, delay, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)' });
+      { opacity: 0, transform: 'translateY(14px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 420, delay, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)' });
     reveals.add(animation);
     animation.onfinish = () => { reveals.delete(animation); animation.cancel(); };
   };
@@ -56,10 +56,15 @@
       entries.forEach(({ target, isIntersecting }) => {
         if (!isIntersecting) return;
         observer.unobserve(target);
-        reveal(target, Math.min(index++ * 110, 220));
+        reveal(target, Math.min(index++ * 60, 140));
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.hero-copy, .portrait, .about, .section-heading, .portfolio-group-heading, .home-stats > div, .home-page-links > a, .work-preview, .experience-card, .education-card, .activity-card, .project, .certificate-card, .contact-section').forEach(el => observer.observe(el));
+    }, { threshold: 0.01, rootMargin: '0px 0px 60px 0px' });
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll('.hero-copy, .portrait, .about, .section-heading, .portfolio-group-heading, .home-stats > div, .home-page-links > a, .work-preview, .experience-card, .education-card, .activity-card, .project, .certificate-card, .contact-section').forEach(el => {
+      if (el.getBoundingClientRect().top >= viewportHeight * 0.95) {
+        observer.observe(el);
+      }
+    });
   }
   // Reintroduce the destination when revisiting it from a navigation shortcut.
   addEventListener('hashchange', () => {
@@ -69,6 +74,7 @@
 
   document.querySelectorAll('.project-details, .certificate-details').forEach(details => {
     const summary = details.querySelector('summary');
+    if (!summary) return;
     let animation = null;
     let expanded = details.open;
     const finish = () => {
@@ -91,7 +97,7 @@
       details.style.height = `${start}px`;
       details.style.overflow = 'hidden';
       animation = details.animate([{ height: `${start}px` }, { height: `${end}px` }], {
-        duration: 280, easing: 'cubic-bezier(.22,1,.36,1)'
+        duration: 260, easing: 'cubic-bezier(.22,1,.36,1)'
       });
       animation.onfinish = finish;
     });
