@@ -1098,9 +1098,7 @@ h2,
 }
 
 .project-gallery figure a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -1113,6 +1111,7 @@ h2,
   height: auto;
   max-height: 280px;
   object-fit: contain;
+  margin-inline: auto;
   border-radius: 6px;
 }
 
@@ -1468,9 +1467,7 @@ h2,
 }
 
 .activity-card figure a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -1483,6 +1480,7 @@ h2,
   height: auto;
   max-height: 260px;
   object-fit: contain;
+  margin-inline: auto;
 }
 
 .activity-card figcaption {
