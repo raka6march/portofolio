@@ -140,4 +140,28 @@
     buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.category)));
     addEventListener('hashchange', () => show('all'));
   }
+
+  const portraitTrigger = document.querySelector('.portrait-trigger');
+  const portraitModal = document.getElementById('portrait-modal');
+  if (portraitTrigger && portraitModal) {
+    const closeButton = portraitModal.querySelector('.portrait-modal-close');
+    portraitTrigger.addEventListener('click', () => {
+      if (typeof portraitModal.showModal === 'function') {
+        portraitModal.showModal();
+      } else {
+        portraitModal.setAttribute('open', '');
+      }
+    });
+    if (closeButton) {
+      closeButton.addEventListener('click', () => {
+        if (typeof portraitModal.close === 'function') portraitModal.close();
+        else portraitModal.removeAttribute('open');
+      });
+    }
+    portraitModal.addEventListener('click', event => {
+      if (event.target === portraitModal && typeof portraitModal.close === 'function') {
+        portraitModal.close();
+      }
+    });
+  }
 })();
