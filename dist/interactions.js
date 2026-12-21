@@ -164,4 +164,31 @@
       }
     });
   }
+
+  const themeToggle = document.querySelector('.theme-toggle');
+  if (themeToggle) {
+    const root = document.documentElement;
+    const label = themeToggle.querySelector('.theme-toggle-label');
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = (theme, persist = false) => {
+      const dark = theme === 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      if (label) label.textContent = dark ? 'Light' : 'Dark';
+      if (persist) {
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      }
+    };
+    const initial = root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    applyTheme(initial, false);
+    themeToggle.addEventListener('click', () => {
+      applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+    systemDark.addEventListener('change', event => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) applyTheme(event.matches ? 'dark' : 'light', false);
+    });
+  }
 })();
