@@ -936,6 +936,40 @@ h2,
   object-fit: contain;
 }
 
+.experience-logo-bleed {
+  width: 86px;
+  height: 82px;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.experience-logo-bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.experience-group-volunteer {
+  margin-top: 36px;
+  padding-top: 30px;
+  border-top: 2px solid var(--line);
+}
+
+.volunteer-media {
+  margin-top: auto;
+}
+
+.volunteer-media figure {
+  max-width: none;
+  padding: 10px;
+}
+
+.volunteer-media figure a {
+  height: 230px;
+  padding: 4px;
+}
+
 .experience-body {
   display: flex;
   flex-direction: column;
