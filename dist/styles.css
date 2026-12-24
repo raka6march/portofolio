@@ -956,6 +956,10 @@ h2,
   border-top: 2px solid var(--line);
 }
 
+.experience-group-volunteer .experience-grid {
+  align-items: start;
+}
+
 .volunteer-media {
   margin-top: auto;
 }
@@ -968,6 +972,60 @@ h2,
 .volunteer-media figure a {
   height: 230px;
   padding: 4px;
+}
+
+.volunteer-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.volunteer-photos figure {
+  padding: 8px;
+}
+
+.volunteer-photos figure a {
+  height: 175px;
+  padding: 0;
+}
+
+.volunteer-photos img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: 6px;
+}
+
+.volunteer-photos img.photo-focus-lower {
+  object-position: center 80%;
+}
+
+.volunteer-video {
+  max-width: none;
+  padding: 10px;
+}
+
+.volunteer-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--inset);
+}
+
+@media (max-width: 520px) {
+  .volunteer-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .volunteer-photos figure a {
+    height: 210px;
+  }
 }
 
 .experience-body {
