@@ -60,7 +60,7 @@
       });
     }, { threshold: 0.01, rootMargin: '0px 0px 60px 0px' });
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    document.querySelectorAll('.hero-copy, .portrait, .about, .section-heading, .portfolio-group-heading, .home-stats > div, .home-page-links > a, .work-preview, .experience-card, .education-card, .activity-card, .project, .certificate-card, .contact-section').forEach(el => {
+    document.querySelectorAll('.hero-copy, .portrait, .cognitive-card, .about, .section-heading, .portfolio-group-heading, .home-stats > div, .home-page-links > a, .work-preview, .experience-card, .education-card, .activity-card, .project, .certificate-card, .contact-section').forEach(el => {
       if (el.getBoundingClientRect().top >= viewportHeight * 0.95) {
         observer.observe(el);
       }
